@@ -1,0 +1,13 @@
+# Скомпилированные исполняемые файлы
+lab1_basic
+lab1_medium
+lab1_advanced
+*.o
+
+# Файлы редакторов и IDE
+.vscode/
+.idea/
+*.swp
+
+# Файлы macOS
+.DS_Store
