@@ -145,6 +145,43 @@ g++ -std=c++17 -Wall -Wextra -o lab1_advanced advanced/lab1_advanced.cpp
 Полные развёрнутые ответы на 15 контрольных вопросов приведены в отчёте
 (`report/`).
 
+## Кодировка и запуск в VS Code
+
+Исходники и вывод программ — в **UTF-8**. Если в терминале кириллица
+отображается «кракозябрами», значит терминал работает в cp866/cp1251
+(типичная ситуация для Windows).
+
+### Рекомендуется: терминал WSL (UTF-8 по умолчанию)
+
+1. Установи расширение **WSL** в VS Code.
+2. `Ctrl+Shift+P` → **WSL: New Window** (или **Remote-WSL: Open Folder in WSL**).
+3. В терминале Ubuntu:
+
+   ```bash
+   make
+   ./lab1_basic
+   ```
+
+### Если запускаешь в Windows-терминале (cmd / PowerShell)
+
+- cmd: `chcp 65001`
+- PowerShell:
+
+  ```powershell
+  chcp 65001
+  [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+  $OutputEncoding = [System.Text.Encoding]::UTF8
+  ```
+
+- Запускай программу **в этом же** терминале: кнопка «Run» создаёт новый
+  процесс с cp866 — используй ручной запуск.
+- Code Runner: `"code-runner.runInTerminal": true`.
+
+> Программы используют POSIX-сокеты (`<sys/socket.h>`), поэтому компилируются
+> только в Linux/WSL/macOS — не в нативном Windows.
+> Необязательные задачи сборки можно выбрать в VS Code через
+> `Terminal → Run Build Task` (файл `.vscode/tasks.json`).
+
 ## Требования к среде
 
 - ОС: Linux / macOS / BSD или WSL 2

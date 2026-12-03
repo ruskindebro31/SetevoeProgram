@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Собрать всё (make)",
+      "type": "shell",
+      "command": "make",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Собрать базовый",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-finput-charset=UTF-8",
+        "-fexec-charset=UTF-8",
+        "-o",
+        "lab1_basic",
+        "basic/lab1_basic.cpp"
+      ],
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Собрать средний",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-finput-charset=UTF-8",
+        "-fexec-charset=UTF-8",
+        "-o",
+        "lab1_medium",
+        "medium/lab1_medium.cpp"
+      ],
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Собрать продвинутый",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-finput-charset=UTF-8",
+        "-fexec-charset=UTF-8",
+        "-o",
+        "lab1_advanced",
+        "advanced/lab1_advanced.cpp"
+      ],
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

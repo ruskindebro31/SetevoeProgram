@@ -5,7 +5,8 @@ lab1_advanced
 *.o
 
 # Файлы редакторов и IDE
-.vscode/
+.vscode/*
+!.vscode/tasks.json
 .idea/
 *.swp
 
